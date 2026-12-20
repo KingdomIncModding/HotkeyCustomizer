@@ -25,6 +25,8 @@ namespace KingdomHotkeyCustomizer
         internal TMP_Text KeyLabel;
         private WorkspaceObject element;
         private string buildingId;
+        private BuildingShortcut shownShortcut;
+        private bool shortcutInitialized;
         public string GetTooltipTitle() => element != null ? FoundationApi.Presentation.Translate(element.Label) : string.IsNullOrEmpty(buildingId) ? "Unassigned" : buildingId + " (unavailable)";
         public void OnPointerClick(PointerEventData data)
         {
@@ -43,11 +45,19 @@ namespace KingdomHotkeyCustomizer
                 Icon.sprite = element?.Icon;
             }
 
-            Icon.gameObject.SetActive(Icon.sprite);
+            bool hasIcon = Icon.sprite;
+            if (Icon.gameObject.activeSelf != hasIcon) Icon.gameObject.SetActive(hasIcon);
             bool unlocked = element != null && FoundationApi.WorkspaceAccess.CanPurchase(element);
             Icon.color = unlocked ? Color.white : new Color(1, 1, 1, .35f);
-            string key = plugin.Shortcuts[Slot].Display;
-            KeyLabel.text = key == "Unassigned" ? "—" : key;
+            var shortcut = plugin.Shortcuts[Slot];
+            if (!shortcutInitialized || shortcut.Key != shownShortcut.Key || shortcut.Ctrl != shownShortcut.Ctrl
+                || shortcut.Alt != shownShortcut.Alt || shortcut.Shift != shownShortcut.Shift || shortcut.Meta != shownShortcut.Meta)
+            {
+                string key = shortcut.Display;
+                KeyLabel.text = key == "Unassigned" ? "—" : key;
+                shownShortcut = shortcut;
+                shortcutInitialized = true;
+            }
         }
     }
 }

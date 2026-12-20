@@ -2,9 +2,9 @@
 
 [![Support on Ko-fi](https://raw.githubusercontent.com/KingdomIncModding/.github/main/assets/kofi-button.png)](https://ko-fi.com/urakkaamyx/tip)
 
-**Current release: 1.5.2 — for Kingdom Inc game version 1.0.14.**
+**Current release: 1.5.3 — for Kingdom Inc game version 1.0.15.**
 
-[GitHub releases](https://github.com/KingdomIncModding/HotkeyCustomizer/releases) · [Nexus Mods](https://www.nexusmods.com/kingdominc/mods/16) · Version 1.5.2
+[GitHub releases](https://github.com/KingdomIncModding/HotkeyCustomizer/releases) · [Nexus Mods](https://www.nexusmods.com/kingdominc/mods/16) · Version 1.5.3
 
 Vanilla key combinations, ten user-configurable building shortcuts, and a collapsible building hotbar for Kingdom Inc.
 

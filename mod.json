@@ -1,9 +1,9 @@
 {
   "id": "HotkeyCustomizer",
   "name": "Hotkey Customizer",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "author": "Urakka",
-  "description": "For Kingdom Inc game version 1.0.14. Vanilla key combinations, configurable building shortcuts, and registered hotkey sections with per-mod settings.",
+  "description": "For Kingdom Inc game version 1.0.15. Vanilla key combinations, configurable building shortcuts, and registered hotkey sections with per-mod settings.",
   "repository": {
     "platform": "GitHub",
     "owner": "KingdomIncModding",
@@ -52,7 +52,7 @@
       ],
       "tagsVerified": true,
       "requirementsVerified": true,
-      "runtimeVersionId": "46785078755457"
+      "runtimeVersionId": "46785078755534"
     }
   },
   "development": {

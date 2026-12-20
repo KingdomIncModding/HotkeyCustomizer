@@ -117,6 +117,9 @@ namespace HotkeyCustomizerConsumerSmoke
             )
                 safety.CreateClassProcessor(type).Patch();
             Application.runInBackground = true;
+            SaveGame.SavesPath = Path.Combine(directory, "Saves");
+            Directory.CreateDirectory(SaveGame.SavesPath);
+            AccessTools.Field(typeof(SaveGame), "SavesDir").SetValue(null, new DirectoryInfo(SaveGame.SavesPath));
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
             Application.logMessageReceived += WatchErrors;
             StartCoroutine(Run());
@@ -394,6 +397,7 @@ namespace HotkeyCustomizerConsumerSmoke
             yield return () =>
             {
                 Check(!GamePlayer.Current.HasTech(KingdomHotkeyCustomizer.HotkeyCustomizerPlugin.ResearchId), "Consumer hotkeys do not inherit this mod's building research gate");
+                HotbarRefreshChecks.Run(Check);
                 Keys(Key.F6);
             };
             yield return () =>

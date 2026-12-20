@@ -20,7 +20,6 @@ namespace KingdomHotkeyCustomizer
             Instance = this;
             Api.HotkeyCustomizerApi.Initialize();
             foundation = FoundationApi.ForMod(Id);
-            research = foundation.Register(new TechNodeDefinition(ResearchId, "Hotkey Customizer", Id, "Hotkey Customizer", description: "Unlock ten custom building shortcuts and a vertical building hotbar. Configure them in Options > Mods > Hotkey Customizer. Free research.", research: TechNodeOptions.Create(nodeKind: "Utility", fixedCost: new GameMoney(), iconName: "Icons_17")));
             InputSystem.RegisterInteraction<ShortcutModifiers>(VanillaBindings.Interaction);
             ShowHotbar = Config.Bind("Interface", "ShowHotbar", true, "Show the vertical building hotbar on the right edge. Hover to reveal it. Keyboard shortcuts work when hidden.");
             for (int slot = 0; slot < 10; slot++)
@@ -59,17 +58,16 @@ namespace KingdomHotkeyCustomizer
         }
 
         public const string Id = "urakka.kingdominc.hotkeycustomizer";
-        public const string Version = "1.5.2";
+        public const string Version = "1.5.3";
         public const string ResearchId = Id + ".unlock";
         internal static HotkeyCustomizerPlugin Instance;
         private FoundationModContext foundation;
-        private ITechNode research;
         private readonly System.Collections.Generic.List<IDisposable> hooks = new System.Collections.Generic.List<IDisposable>();
         internal readonly ConfigEntry<string>[] Buildings = new ConfigEntry<string>[10];
         internal readonly ConfigEntry<string>[] Bindings = new ConfigEntry<string>[10];
         internal readonly BuildingShortcut[] Shortcuts = new BuildingShortcut[10];
         internal ConfigEntry<bool> ShowHotbar;
-        internal static bool Unlocked => Instance != null && Instance.research?.IsRegistered == true && FoundationApi.World.IsInKingdom && FoundationApi.Progression.HasTech(ResearchId);
+        internal static bool Unlocked => Instance != null && FoundationApi.World.IsInKingdom;
 
         private void RegisterHooks()
         {
